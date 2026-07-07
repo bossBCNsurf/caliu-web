@@ -876,8 +876,7 @@
   document.querySelectorAll('.langs button').forEach(function(b){
     b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
   });
-  var _saved; try{ _saved = localStorage.getItem('caliu-lang'); }catch(e){}
-  setLang(_saved === 'en' || _saved === 'ca' ? _saved : 'es');
+  setLang('es'); // siempre arranca en español; el visitante puede cambiar con los botones
 
   function agitar(b){
     if(!b || b.classList.contains('shaking')) return;
