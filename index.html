@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CALIU · Your fire settles. Shake it.</title>
+<title>CALIU · Tu fuego se posa. Agítalo.</title>
 </head>
 <body>
 <style>
@@ -48,7 +48,8 @@
   .nav-links a.cta{color:var(--brasa)}
   /* Selector de idioma oculto DE MOMENTO (el sitio se muestra solo en inglés).
      Para reactivar ES/CA: cambia display:none por display:flex. */
-  .langs{display:none;gap:6px;margin-left:6px}
+  .langs{display:flex;gap:6px;margin-left:6px}
+  .langs [data-lang="ca"]{display:none}
   .langs button{background:none;border:1px solid var(--borde);color:var(--arena);font-family:var(--body);font-size:.72rem;letter-spacing:.1em;padding:4px 10px;border-radius:999px;cursor:pointer}
   .langs button.on{color:#1C0A04;background:var(--brasa);border-color:var(--brasa);font-weight:600}
 
@@ -342,9 +343,9 @@
       <a href="#tierra" data-i18n="nav_tierra">The land</a>
       <a class="cta" href="#lista" data-i18n="nav_lista">Waitlist</a>
       <div class="langs" role="group" aria-label="Language">
-        <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="es" class="on">ES</button>
         <button type="button" data-lang="ca">CA</button>
-        <button type="button" data-lang="en" class="on">EN</button>
+        <button type="button" data-lang="en">EN</button>
       </div>
     </nav>
   </div>
@@ -431,7 +432,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow" data-i18n="gama_eyebrow">The range</p>
-        <h2 data-i18n="gama_h2">Five moments. Five fires.</h2>
+        <h2 data-i18n="gama_h2">Cinco momentos. Y una sorpresa azul.</h2>
         <p data-i18n="gama_sub">None of them promise miracles. All of them taste like what's inside. The sixth one, the blue one, is still in the lab.</p>
       </div>
       <div class="gama">
@@ -675,8 +676,8 @@
       r1t:"Se posa", r1p:"La espirulina, la remolacha y el hibisco pesan más que el agua y bajan al fondo. Si una bebida «de superalimentos» nunca se posa, pregúntate qué lleva.",
       r2t:"Agita", r2p:"Diez segundos. El remolino despierta el color, el sabor y todo lo demás.",
       r3t:"Enciende", r3p:"Bebe. Mejor fría. Ya está ardiendo donde tenía que arder.",
-      gama_eyebrow:"La gama", gama_h2:"Cinco momentos. Cinco fuegos.",
-      gama_sub:"Ninguna promete milagros. Todas saben a lo que llevan. La sexta, azul, está en el laboratorio.",
+      gama_eyebrow:"La gama", gama_h2:"Cinco momentos. Y una sorpresa azul.",
+      gama_sub:"Ninguna promete milagros. Todas saben a lo que llevan. La sexta, la azul, está en el laboratorio.",
       reset_m:"El día después", reset_i:"Hibisco, azahar, limón y arce", reset_s:"«Para el día después.»",
       sport_m:"El entreno", sport_i:"Remolacha, limón, azúcar de coco y sal marina", sport_s:"«Antes, durante, después.»",
       vital_m:"Las horas largas", vital_i:"Espirulina, chlorella, jengibre, limón y arce", vital_s:"«Para las horas largas.»",
@@ -738,8 +739,8 @@
       r1t:"Es posa", r1p:"L'espirulina, la remolatxa i l'hibisc pesen més que l'aigua i baixen al fons. Si una beguda «de superaliments» no es posa mai, pregunta't què porta.",
       r2t:"Sacseja", r2p:"Deu segons. El remolí desperta el color, el sabor i tota la resta.",
       r3t:"Encén", r3p:"Beu. Millor freda. Ja crema on havia de cremar.",
-      gama_eyebrow:"La gamma", gama_h2:"Cinc moments. Cinc focs.",
-      gama_sub:"Cap no promet miracles. Totes saben al que porten. La sisena, blava, és al laboratori.",
+      gama_eyebrow:"La gamma", gama_h2:"Cinc moments. I una sorpresa blava.",
+      gama_sub:"Cap no promet miracles. Totes saben al que porten. La sisena, la blava, és al laboratori.",
       reset_m:"L'endemà", reset_i:"Hibisc, tarongina, llimona i auró", reset_s:"«Per a l'endemà.»",
       sport_m:"L'entreno", sport_i:"Remolatxa, llimona, sucre de coco i sal marina", sport_s:"«Abans, durant, després.»",
       vital_m:"Les hores llargues", vital_i:"Espirulina, chlorella, gingebre, llimona i auró", vital_s:"«Per a les hores llargues.»",
@@ -801,7 +802,7 @@
       r1t:"It settles", r1p:"Spirulina, beetroot and hibiscus are heavier than water, so they sink. If a superfood drink never settles, ask yourself what's actually in it.",
       r2t:"Shake", r2p:"Ten seconds. The swirl wakes the colour, the flavour and everything else.",
       r3t:"Light up", r3p:"Drink it cold. It's already burning where it should.",
-      gama_eyebrow:"The range", gama_h2:"Five moments. Five fires.",
+      gama_eyebrow:"The range", gama_h2:"Five moments. And a blue surprise.",
       gama_sub:"None of them promise miracles. All of them taste like what's inside. The sixth one, the blue one, is still in the lab.",
       reset_m:"The day after", reset_i:"Hibiscus, orange blossom, lemon & maple", reset_s:"“For the day after.”",
       sport_m:"Training", sport_i:"Beetroot, lemon, coconut sugar & sea salt", sport_s:"“Before, during, after.”",
@@ -856,9 +857,9 @@
 
   // De momento el sitio se muestra SOLO en inglés (selector oculto por CSS).
   // ES y CA siguen completos aquí, listos para reactivarse.
-  window._lang = 'en';
+  window._lang = 'es';
   function setLang(l){
-    var d = I18N[l] || I18N.en;
+    var d = I18N[l] || I18N.es;
     window._lang = l;
     document.documentElement.lang = l;
     document.querySelectorAll('[data-i18n]').forEach(function(el){
@@ -875,7 +876,8 @@
   document.querySelectorAll('.langs button').forEach(function(b){
     b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
   });
-  setLang('en');
+  var _saved; try{ _saved = localStorage.getItem('caliu-lang'); }catch(e){}
+  setLang(_saved === 'en' || _saved === 'ca' ? _saved : 'es');
 
   function agitar(b){
     if(!b || b.classList.contains('shaking')) return;
