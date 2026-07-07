@@ -43,8 +43,8 @@
   /* ---------- header ---------- */
   header{border-bottom:1px solid var(--borde)}
   .nav{display:flex;align-items:center;gap:24px;padding:20px 0;flex-wrap:wrap}
-  .logo{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:.12em;text-decoration:none}
-  .logo sup{color:var(--brasa);font-size:.7em}
+  .logo{font-family:var(--serif);font-weight:700;font-size:1.7rem;letter-spacing:.14em;text-decoration:none;color:var(--crema)}
+  .logo sup{color:var(--brasa);font-size:.58em;vertical-align:.7em}
   .nav-links{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap;align-items:center}
   .nav-links a{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--arena)}
   .nav-links a:hover{color:var(--crema)}
@@ -82,32 +82,18 @@
   .btn-fire{background:var(--brasa);border-color:var(--brasa);color:#1C0A04}
   .btn-fire:hover{background:#FF6236}
 
-  /* ---------- bottle ---------- */
-  .bottle{width:210px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  /* ---------- bottle (vidrio de cuello largo) ---------- */
+  .bottle{width:148px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;position:relative}
   #botella-hero{--sed:#E23A5F;--sed-dark:#8F1637}
-  .bottle .cap{width:32%;height:24px;margin:0 auto;background:#3A2A1E;border-radius:6px 6px 2px 2px}
-  .bottle .neck{width:44%;height:34px;margin:0 auto;border:1px solid var(--borde);border-bottom:none;border-radius:10px 10px 0 0;background:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.02))}
-  .bottle .glass{
-    position:relative;height:400px;overflow:hidden;
-    border:1px solid rgba(244,234,220,.22);
-    border-radius:30px 30px 38px 38px;
-    background:linear-gradient(105deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 42%,rgba(255,255,255,.07));
-  }
-  .bottle .liquid{position:absolute;inset:6% 7% 4%;border-radius:22px;background:var(--sed);opacity:.13}
-  .bottle .sediment{
-    position:absolute;left:7%;right:7%;bottom:4%;height:24%;
-    border-radius:6px 6px 22px 22px;
-    background:linear-gradient(to top,var(--sed-dark) 0%,var(--sed) 55%,transparent 100%);
-    transition:height 3.2s cubic-bezier(.2,.6,.2,1),opacity 3.2s;
-  }
-  .bottle.mixed .sediment{height:93%;opacity:.95;transition:height .45s ease-out,opacity .45s}
-  .bottle .swirl{
-    position:absolute;inset:-20%;opacity:0;pointer-events:none;
-    background:conic-gradient(from 0deg at 50% 62%,transparent,var(--sed) 28%,transparent 58%);
-    mix-blend-mode:screen;filter:blur(16px);transition:opacity .5s;
-  }
-  .bottle.mixed .swirl{opacity:.45;animation:spin 1.7s linear 2}
-  @keyframes spin{to{transform:rotate(360deg)}}
+  .btl{width:100%;height:auto;display:block;overflow:visible}
+  .btl .cap{fill:#3A2A1E}
+  .btl .capband{fill:#241a12}
+  .btl .neck{fill:rgba(255,255,255,.05);stroke:rgba(244,234,220,.22);stroke-width:1.5}
+  .btl .glass{fill:rgba(255,255,255,.05);stroke:rgba(244,234,220,.30);stroke-width:2}
+  .btl .liq{fill:var(--sed);opacity:.17}
+  .btl .sheen{fill:rgba(255,255,255,.10)}
+  .btl .sediment{fill:var(--sed-dark);transform-box:fill-box;transform-origin:50% 100%;opacity:.9;transition:transform 3.2s cubic-bezier(.2,.6,.2,1),opacity 3.2s}
+  .bottle.mixed .btl .sediment{transform:scaleY(7.5);opacity:.95;transition:transform .45s ease-out,opacity .45s}
   .bottle.shaking{animation:shake .9s cubic-bezier(.36,.07,.19,.97)}
   @keyframes shake{
     10%,50%{transform:rotate(-6deg) translateX(-6px)}
@@ -115,16 +101,15 @@
     85%{transform:rotate(-2deg)}
   }
   .bottle .tag{
-    position:absolute;left:9%;right:9%;top:35%;z-index:2;
-    background:rgba(23,16,11,.55);border:1px solid rgba(244,234,220,.3);border-radius:10px;
-    text-align:center;padding:.55em .2em;
+    position:absolute;left:11%;right:11%;top:44%;z-index:2;
+    background:rgba(23,16,11,.6);border:1px solid rgba(244,234,220,.3);border-radius:8px;
+    text-align:center;padding:.5em .2em;
   }
-  .bottle .tag span{font-family:var(--display);font-weight:800;letter-spacing:.22em;font-size:1.05rem}
-  .bottle .tag small{display:block;font-size:.6rem;letter-spacing:.2em;color:var(--arena);text-transform:uppercase;margin-top:2px}
+  .bottle .tag span{font-family:var(--display);font-weight:800;letter-spacing:.2em;font-size:.9rem}
+  .bottle .tag small{display:block;font-size:.55rem;letter-spacing:.18em;color:var(--arena);text-transform:uppercase;margin-top:2px}
   @media (prefers-reduced-motion:reduce){
     .bottle.shaking{animation:none}
-    .bottle.mixed .swirl{animation:none}
-    .bottle .sediment{transition-duration:.8s}
+    .btl .sediment{transition-duration:.8s}
   }
   .hero-bottle{justify-self:center;text-align:center}
   .hero-bottle figcaption{margin-top:18px;font-family:var(--serif);font-style:italic;color:var(--arena);font-size:.95rem;max-width:24em}
@@ -150,11 +135,7 @@
   /* range */
   .gama{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .sku{background:var(--carbon);border:1px solid var(--borde);border-radius:18px;padding:26px 20px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
-  .sku .bottle{width:76px}
-  .sku .bottle .glass{height:150px;border-radius:16px 16px 20px 20px}
-  .sku .bottle .cap{height:12px}
-  .sku .bottle .neck{height:16px}
-  .sku .bottle .tag{display:none}
+  .sku .bottle{width:58px}
   .sku h3{font-family:var(--display);font-weight:800;font-size:1.55rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sed);margin-top:6px}
   .sku .momento{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--crema)}
   .sku .ing{font-size:.85rem;color:var(--arena)}
@@ -229,8 +210,7 @@
   @media (max-width:860px){
     .hero{grid-template-columns:1fr;padding:44px 0 56px;gap:36px}
     .hero-bottle{justify-self:center}
-    .hero-bottle .bottle{width:170px}
-    .hero-bottle .glass{height:330px}
+    .hero-bottle .bottle{width:124px}
     .ritual{grid-template-columns:1fr}
     .origen{grid-template-columns:1fr}
     section{padding:60px 0}
@@ -368,14 +348,19 @@
     </div>
     <figure class="hero-bottle">
       <div class="bottle" id="botella-hero" tabindex="0" role="button" aria-label="Shake the bottle">
-        <div class="cap"></div>
-        <div class="neck"></div>
-        <div class="glass">
-          <div class="liquid"></div>
-          <div class="swirl"></div>
-          <div class="sediment"></div>
-          <div class="tag"><span data-i18n="tag_main">SHAKE ME</span><small data-i18n="tag_sub">wake what's inside</small></div>
-        </div>
+        <svg class="btl" viewBox="0 0 120 320" aria-hidden="true">
+          <defs><clipPath id="bclip"><path d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/></clipPath></defs>
+          <rect class="cap" x="47" y="5" width="26" height="13" rx="2"/>
+          <rect class="capband" x="47" y="13" width="26" height="4"/>
+          <rect class="neck" x="52" y="16" width="16" height="68"/>
+          <path class="glass" d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/>
+          <g clip-path="url(#bclip)">
+            <rect class="liq" x="27" y="80" width="66" height="233"/>
+            <rect class="sediment" x="27" y="285" width="66" height="28"/>
+            <rect class="sheen" x="35" y="120" width="9" height="150" rx="4.5"/>
+          </g>
+        </svg>
+        <div class="tag"><span data-i18n="tag_main">SHAKE ME</span><small data-i18n="tag_sub">wake what's inside</small></div>
       </div>
       <figcaption data-i18n="hero_cap">The sediment isn't a flaw. It's proof the bottle contains what it says. Click it.</figcaption>
     </figure>
@@ -442,8 +427,13 @@
       <div class="gama">
         <article class="sku sku-reset">
           <div class="bottle" tabindex="0" role="button" aria-label="Shake Reset">
-            <div class="cap"></div><div class="neck"></div>
-            <div class="glass"><div class="liquid"></div><div class="swirl"></div><div class="sediment"></div><div class="tag"></div></div>
+            <svg class="btl" viewBox="0 0 120 320" aria-hidden="true">
+              <defs><clipPath id="bclip"><path d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/></clipPath></defs>
+              <rect class="cap" x="47" y="5" width="26" height="13" rx="2"/><rect class="capband" x="47" y="13" width="26" height="4"/>
+              <rect class="neck" x="52" y="16" width="16" height="68"/>
+              <path class="glass" d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/>
+              <g clip-path="url(#bclip)"><rect class="liq" x="27" y="80" width="66" height="233"/><rect class="sediment" x="27" y="285" width="66" height="28"/><rect class="sheen" x="35" y="120" width="9" height="150" rx="4.5"/></g>
+            </svg>
           </div>
           <h3>Reset</h3>
           <p class="momento" data-i18n="reset_m">The day after</p>
@@ -453,8 +443,13 @@
         </article>
         <article class="sku sku-sport">
           <div class="bottle" tabindex="0" role="button" aria-label="Shake Sport">
-            <div class="cap"></div><div class="neck"></div>
-            <div class="glass"><div class="liquid"></div><div class="swirl"></div><div class="sediment"></div><div class="tag"></div></div>
+            <svg class="btl" viewBox="0 0 120 320" aria-hidden="true">
+              <defs><clipPath id="bclip"><path d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/></clipPath></defs>
+              <rect class="cap" x="47" y="5" width="26" height="13" rx="2"/><rect class="capband" x="47" y="13" width="26" height="4"/>
+              <rect class="neck" x="52" y="16" width="16" height="68"/>
+              <path class="glass" d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/>
+              <g clip-path="url(#bclip)"><rect class="liq" x="27" y="80" width="66" height="233"/><rect class="sediment" x="27" y="285" width="66" height="28"/><rect class="sheen" x="35" y="120" width="9" height="150" rx="4.5"/></g>
+            </svg>
           </div>
           <h3>Sport</h3>
           <p class="momento" data-i18n="sport_m">Training</p>
@@ -464,8 +459,13 @@
         </article>
         <article class="sku sku-vital">
           <div class="bottle" tabindex="0" role="button" aria-label="Shake Vital">
-            <div class="cap"></div><div class="neck"></div>
-            <div class="glass"><div class="liquid"></div><div class="swirl"></div><div class="sediment"></div><div class="tag"></div></div>
+            <svg class="btl" viewBox="0 0 120 320" aria-hidden="true">
+              <defs><clipPath id="bclip"><path d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/></clipPath></defs>
+              <rect class="cap" x="47" y="5" width="26" height="13" rx="2"/><rect class="capband" x="47" y="13" width="26" height="4"/>
+              <rect class="neck" x="52" y="16" width="16" height="68"/>
+              <path class="glass" d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/>
+              <g clip-path="url(#bclip)"><rect class="liq" x="27" y="80" width="66" height="233"/><rect class="sediment" x="27" y="285" width="66" height="28"/><rect class="sheen" x="35" y="120" width="9" height="150" rx="4.5"/></g>
+            </svg>
           </div>
           <h3>Vital</h3>
           <p class="momento" data-i18n="vital_m">The long hours</p>
@@ -475,8 +475,13 @@
         </article>
         <article class="sku sku-calma">
           <div class="bottle" tabindex="0" role="button" aria-label="Shake Calma">
-            <div class="cap"></div><div class="neck"></div>
-            <div class="glass"><div class="liquid"></div><div class="swirl"></div><div class="sediment"></div><div class="tag"></div></div>
+            <svg class="btl" viewBox="0 0 120 320" aria-hidden="true">
+              <defs><clipPath id="bclip"><path d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/></clipPath></defs>
+              <rect class="cap" x="47" y="5" width="26" height="13" rx="2"/><rect class="capband" x="47" y="13" width="26" height="4"/>
+              <rect class="neck" x="52" y="16" width="16" height="68"/>
+              <path class="glass" d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/>
+              <g clip-path="url(#bclip)"><rect class="liq" x="27" y="80" width="66" height="233"/><rect class="sediment" x="27" y="285" width="66" height="28"/><rect class="sheen" x="35" y="120" width="9" height="150" rx="4.5"/></g>
+            </svg>
           </div>
           <h3>Calma</h3>
           <p class="momento" data-i18n="calma_m">The end of the day</p>
@@ -486,8 +491,13 @@
         </article>
         <article class="sku sku-post">
           <div class="bottle" tabindex="0" role="button" aria-label="Shake Post">
-            <div class="cap"></div><div class="neck"></div>
-            <div class="glass"><div class="liquid"></div><div class="swirl"></div><div class="sediment"></div><div class="tag"></div></div>
+            <svg class="btl" viewBox="0 0 120 320" aria-hidden="true">
+              <defs><clipPath id="bclip"><path d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/></clipPath></defs>
+              <rect class="cap" x="47" y="5" width="26" height="13" rx="2"/><rect class="capband" x="47" y="13" width="26" height="4"/>
+              <rect class="neck" x="52" y="16" width="16" height="68"/>
+              <path class="glass" d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/>
+              <g clip-path="url(#bclip)"><rect class="liq" x="27" y="80" width="66" height="233"/><rect class="sediment" x="27" y="285" width="66" height="28"/><rect class="sheen" x="35" y="120" width="9" height="150" rx="4.5"/></g>
+            </svg>
           </div>
           <h3>Post</h3>
           <p class="momento" data-i18n="post_m">Out of the water</p>
@@ -497,8 +507,13 @@
         </article>
         <article class="sku sku-blau">
           <div class="bottle" tabindex="0" role="button" aria-label="Shake Blau">
-            <div class="cap"></div><div class="neck"></div>
-            <div class="glass"><div class="liquid"></div><div class="swirl"></div><div class="sediment"></div><div class="tag"></div></div>
+            <svg class="btl" viewBox="0 0 120 320" aria-hidden="true">
+              <defs><clipPath id="bclip"><path d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/></clipPath></defs>
+              <rect class="cap" x="47" y="5" width="26" height="13" rx="2"/><rect class="capband" x="47" y="13" width="26" height="4"/>
+              <rect class="neck" x="52" y="16" width="16" height="68"/>
+              <path class="glass" d="M52 80C52 94 30 98 27 122L27 300Q27 313 40 313L80 313Q93 313 93 300L93 122C90 98 68 94 68 80Z"/>
+              <g clip-path="url(#bclip)"><rect class="liq" x="27" y="80" width="66" height="233"/><rect class="sediment" x="27" y="285" width="66" height="28"/><rect class="sheen" x="35" y="120" width="9" height="150" rx="4.5"/></g>
+            </svg>
           </div>
           <h3>Blau</h3>
           <p class="badge" data-i18n="blau_badge">In testing · special edition</p>
